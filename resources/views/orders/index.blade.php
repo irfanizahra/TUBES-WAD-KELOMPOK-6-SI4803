@@ -35,7 +35,8 @@
                 @if($order->status == 'completed')
                 @if (!$existingReview)
                     {{-- KONDISI 1: Belum diulas, tampilkan tombol Create --}}
-                    <a href="{{ route('reviews.create', ['product_id' => $item->product_id]) }}" 
+                    {{-- FIX: Parameter route harus sesuai dengan definisi route /{id} --}}
+                    <a href="{{ route('reviews.create', $item->product_id) }}" 
                     class="btn btn-sm btn-warning">
                         <i class="bi bi-star-fill me-1"></i> Tulis Ulasan
                     </a>

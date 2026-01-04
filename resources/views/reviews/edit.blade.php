@@ -70,22 +70,22 @@
                         </button>
 
                     </form>
-                </div>
-            </div>
+                    {{-- Tombol dan Form Hapus Ulasan (DELETE) --}}
+                    <div class="mt-4 pt-4 border-top text-center">
+                        <p class="text-muted small mb-3">Jika ulasan ini tidak lagi relevan, Anda bisa menghapusnya secara permanen.</p>
+                        <form action="{{ route('reviews.destroy', $review->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin MENGHAPUS ulasan ini? Aksi ini tidak dapat dibatalkan.');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-outline-danger w-100 rounded-pill transition-btn-danger">
+                                <i class="bi bi-trash"></i> Hapus Ulasan Ini
+                            </button>
+                        </form>
+                    </div>
+
+                </div> {{-- End Card Body --}}
+            </div> {{-- End Card --}}
         </div>
     </div>
-</div>
-
-{{-- Tombol dan Form Hapus Ulasan (DELETE) --}}
-<div class="mt-3 pt-3 border-top text-center">
-    <p class="text-muted small mb-3">Jika ulasan ini tidak lagi relevan, Anda bisa menghapusnya secara permanen.</p>
-        <form action="{{ route('reviews.destroy', $review->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin MENGHAPUS ulasan ini? Aksi ini tidak dapat dibatalkan.');">
-        @csrf
-        @method('DELETE')
-            <button type="submit" class="btn btn-outline-danger w-100 rounded-pill transition-btn-danger">
-            <i class="bi bi-trash"></i> Hapus Ulasan Ini
-            </button>
-    </form>
 </div>
 
 

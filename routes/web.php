@@ -96,10 +96,12 @@ Route::middleware(['auth', 'Admin'])->group(function () {
     Route::get('/reservasi/admin', [ReservationController::class, 'adminIndex'])->name('reservasi.admin');
     Route::patch('/reservasi/{id}/status', [ReservationController::class, 'updateStatus'])->name('reservasi.updateStatus');
     Route::delete('/reservasi/{id}', [ReservationController::class, 'destroy'])->name('reservasi.destroy');
+
+    // === REVIEW MANAGEMENT ===
+    Route::get('/reviews/admin', [ReviewController::class, 'index'])->name('reviews.index_admin');
 });
 
-    //reviews customer
-    Route::get('/reviews/admin', [ReviewController::class, 'index'])->name('reviews.index_admin');
+
 /*
 |--------------------------------------------------------------------------
 | ROUTE KHUSUS MANAGER (Kelola Staff)

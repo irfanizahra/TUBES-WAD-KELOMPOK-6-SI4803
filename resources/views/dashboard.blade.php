@@ -69,6 +69,20 @@
             </div>
         </div>
 
+        {{-- 5. Kartu Review Management (BARU DITAMBAHKAN) --}}
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body text-center p-5">
+                    <div class="mb-3 text-secondary">
+                        <i class="bi bi-chat-left-quote-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Ulasan Pelanggan</h5>
+                    <p class="card-text text-muted small">Kelola feedback & rating.</p>
+                    <a href="{{ route('reviews.index_admin') }}" class="btn btn-secondary w-100 rounded-pill">Lihat Ulasan</a>
+                </div>
+            </div>
+        </div>
+
         {{-- 5. Kartu Kelola Staff (Hanya Manager) --}}
         @if(Auth::user()->role === 'manager')
         <div class="col-md-4">
